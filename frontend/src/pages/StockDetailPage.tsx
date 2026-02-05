@@ -7,6 +7,7 @@ import { useWatchlist } from '@/hooks/useWatchlist';
 import { formatCurrency, formatPercent, formatCompactNumber, formatVolume, cn } from '@/lib/utils';
 import { PERIODS, INDICATORS } from '@/lib/constants';
 import { useStockStore } from '@/stores/stockStore';
+import { StockChart } from '@/components/charts/StockChart';
 
 export function StockDetailPage() {
   const { symbol } = useParams<{ symbol: string }>();
@@ -14,6 +15,7 @@ export function StockDetailPage() {
 
   const {
     quote,
+    history,
     fundamentals,
     technical,
     isLoading,
@@ -132,16 +134,31 @@ export function StockDetailPage() {
         ))}
       </div>
 
-      {/* Chart Placeholder */}
+      {/* Chart */}
       <Card>
         <CardContent className="p-4">
-          <div className="h-96 flex items-center justify-center border border-dashed rounded-md">
-            <div className="text-center text-muted-foreground">
-              <p className="text-lg font-medium">Chart Component</p>
-              <p className="text-sm">TradingView Lightweight Charts will render here</p>
-              <p className="text-xs mt-2">Phase 2: Chart Implementation</p>
+          {isLoading.history ? (
+            <div className="h-96 flex items-center justify-center">
+              <div className="animate-pulse text-muted-foreground">Loading chart data...</div>
             </div>
-          </div>
+          ) : errors.history ? (
+            <div className="h-96 flex items-center justify-center">
+              <div className="text-destructive">{errors.history}</div>
+            </div>
+          ) : history?.candles && history.candles.length > 0 ? (
+            <StockChart
+              candles={history.candles}
+              smaData={technical?.indicators?.sma?.series}
+              symbol={normalizedSymbol}
+              height={384}
+              showVolume={true}
+              showSMA={selectedIndicators.includes('sma')}
+            />
+          ) : (
+            <div className="h-96 flex items-center justify-center">
+              <div className="text-muted-foreground">No chart data available</div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
