@@ -134,29 +134,24 @@ export function StockDetailPage() {
         ))}
       </div>
 
-      {/* Chart */}
+      {/* Main Chart Section */}
       <Card>
-        <CardContent className="p-4">
-          {isLoading.history ? (
-            <div className="h-96 flex items-center justify-center">
-              <div className="animate-pulse text-muted-foreground">Loading chart data...</div>
-            </div>
-          ) : errors.history ? (
-            <div className="h-96 flex items-center justify-center">
-              <div className="text-destructive">{errors.history}</div>
-            </div>
-          ) : history?.candles && history.candles.length > 0 ? (
-            <StockChart
-              candles={history.candles}
-              smaData={technical?.indicators?.sma?.series}
-              symbol={normalizedSymbol}
-              height={384}
-              showVolume={true}
-              showSMA={selectedIndicators.includes('sma')}
+        <CardContent className="p-0 overflow-hidden bg-zinc-950/50">
+          {history?.candles && history.candles.length > 0 ? (
+            <StockChart 
+              data={history.candles} 
+              sma={technical?.indicators?.sma?.series}
             />
           ) : (
-            <div className="h-96 flex items-center justify-center">
-              <div className="text-muted-foreground">No chart data available</div>
+            <div className="h-[400px] flex items-center justify-center text-muted-foreground border-dashed border-2 m-4 rounded-lg">
+              {isLoading.history ? (
+                <div className="flex items-center gap-2">
+                  <RefreshCw className="h-4 w-4 animate-spin" />
+                  <span>Loading Market Data...</span>
+                </div>
+              ) : (
+                "No Chart Data Available"
+              )}
             </div>
           )}
         </CardContent>

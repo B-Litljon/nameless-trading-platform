@@ -5,7 +5,7 @@
   "description": "Nexus Stock Analysis Platform - Bloomberg Terminal Style",
   "scripts": {
     "start": "concurrently -n engine,gateway,frontend -c blue,green,magenta \"npm run start:engine\" \"npm run start:gateway\" \"npm run start:frontend\"",
-    "start:engine": "cd analysis-engine && python -m uvicorn app.main:app --reload --port 8000",
+    "start:engine": "cd analysis-engine && venv/bin/python -m uvicorn app.main:app --reload --port 8000",
     "start:gateway": "cd api-gateway && npm run dev",
     "start:frontend": "cd frontend && npm run dev",
     "install:all": "npm install && cd api-gateway && npm install && cd ../frontend && npm install && cd ../analysis-engine && pip install -e .",
